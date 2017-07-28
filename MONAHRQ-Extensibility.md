@@ -6,6 +6,7 @@ MONAHRQ was designed with modularity in mind. Many core components are implement
 ![alt text](https://github.com/AHRQ/MONAHRQ-Open-Source/blob/master/Images/BuildingMONAHRQFig1.png)  
 >Figure 1 MONAHRQ component overview
 
+
 MONAHRQ offers four options to developers wishing to extend its functionality:
 
 
