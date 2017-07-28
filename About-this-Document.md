@@ -36,7 +36,7 @@ The intended audience is.NET (MONAHRQ Application) and AngularJS (MONAHRQ genera
 | **Report**            | Data that has been interpreted and output to `.js` file(s) by a Report Generator                  | 
 | **Report Definition** | See ‘Report Manifest’|
 | **Report Generator**  | A CLR type that transforms data from the database into `.js` files that will be consumed by Flutters in the generated website         |
-| **Report Manifest**   | An XML serialized [`ReportManifest`](#reportmanifest-in-reprots) object that contains information about reports including, but not limited to, <br> 1. The report GUID, Name, and Category <br> 2. How the report is displayed and to whom <br>  3. Which dataset(s) the report will use <br> 4. What filter criteria are available <br> 5. What columns/measures are displayed              | 
+| **Report Manifest**   | An XML serialized [`ReportManifest`](#reportmanifest-in-reports) object that contains information about reports including, but not limited to, <br> 1. The report GUID, Name, and Category <br> 2. How the report is displayed and to whom <br>  3. Which dataset(s) the report will use <br> 4. What filter criteria are available <br> 5. What columns/measures are displayed              | 
 | **Target**            | The CLR representation of a single row of a data set, or a general term for data sets defined in .NET Wings            | 
 | **Target Map**        | Mapping between the properties of a Target and columns a SQL database table |
 | **Wing**              | A blanket term used for a MONAHRQ plugin that adds support for new measures or data sets; Wings may be packaged as `.dll`, `.xml`, or `.zip` files   |
