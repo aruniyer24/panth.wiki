@@ -3,7 +3,7 @@
 A .NET Wing is the most versatile means of extending MONAHRQ’s functionality; it can perform the functions of all the other extensibility options, with the exception of Flutters. Creating a new .NET Wing involves,
 
 1.	Creating a new class library project
-2.	Referencing the MONAHRQ, NHibernate, and MEF dependencies listed in *Project Structure and Dependencies*
+2.	Referencing the MONAHRQ, NHibernate, and MEF dependencies listed in [*Project Structure and Dependencies*](writing-a-.net-wing#project-structure-and-dependencies-in-writing-a-.net-wing)
 3.	Defining a `WingModule` with any relevant installation logic (see *Module Definition*)
 4.	Implementing or overriding any desired functionality, such as creating a *Target Definition*, custom *Measures and Topics*, or a *Report Generator*
 
