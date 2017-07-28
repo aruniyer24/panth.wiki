@@ -33,4 +33,4 @@ Report definitions are XML files parsed by MONAHRQ at runtime. They may be embed
 
 A .NET Wing is the most feature-rich option for extending MONAHRQ’s functionality. It is implemented as a .NET class library that exports new types using MEF and Prism. The bulk of this document is applicable to .NET Wings. For more information, see *Writing a .NET Wing*.
 
-Note 1 : Report definitions may be included as part of an XML Wing
+**_Note 1_** : Report definitions may be included as part of an XML Wing
