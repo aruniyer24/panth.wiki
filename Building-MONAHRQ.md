@@ -5,7 +5,7 @@
 MONAHRQ consists of two key components that must be compiled before MONAHRQ can generate websites. These are the .NET solution (`MONAHRQ.sln`) and the AngularJS website template (in `MONAHRQ\Resources\Templates\Site.Src`).
 
 To compile MONAHRQ from source:  
-    1.	Ensure that all prerequisites listed in [*MONAHRQ Application*](building-monahrq#monahrq-application-in-building-monahrq) and [*MONAHRQ Website*]((building-monahrq#monahrq-website-in-building-monahrq) below are installed  
+    1.	Ensure that all prerequisites listed in [*MONAHRQ Application*](building-monahrq#monahrq-application-in-building-monahrq) and [*MONAHRQ Website*](building-monahrq#monahrq-website-in-building-monahrq) below are installed  
     2.	Compile all projects in `MONAHRQ.sln`  
     3.	Compile the generated website template in `MONAHRQ\Resources\Templates\Site.Src`  
 
