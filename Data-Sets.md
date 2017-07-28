@@ -2,21 +2,21 @@
 
 A data set consists of four key elements: a Target, a Target Map, a Module, and a Wing. All four elements must be defined for the data set to function.
 
-The *Target* is the actual definition of the data type that is being imported. The map *Target* Map relates the type definition to the SQL database and ensures easy access using NHibernate, while the *Module* and *Wing* provide additional information about the data set and expose the data set to the rest of MONAHRQ.
+The [*Target*](data-sets#target-definition-in-data-sets) is the actual definition of the data type that is being imported. The map [*Target Map*](data-sets#target-maps-in-data-sets) relates the type definition to the SQL database and ensures easy access using NHibernate, while the [*Module*](data-sets#module-definition-in-data-sets) and [*Wing*](data-sets#dataset-wing-definition-in-data-sets) provide additional information about the data set and expose the data set to the rest of MONAHRQ.
 
 ****Creating a new Data Set****
 
 Creation of a new Data Set requires the following components:
 
-1.	*Target Definition*: to define your data type
-2.	*Target Map*: to explain how MONAHRQ should store your data type in SQL
-3.	*Module Definition*: to provide additional installation and upgrade logic, and to provide column name hints during the bulk import process
-4.	*Dataset Wing Definition*: to advertise the data set Target type to MONAHRQ
+1.	[*Target Definition*](data-sets#target-definition-in-data-sets): to define your data type
+2.	[*Target Map*](data-sets#target-maps-in-data-sets): to explain how MONAHRQ should store your data type in SQL
+3.	[*Module Definition*](data-sets#module-definition-in-data-sets): to provide additional installation and upgrade logic, and to provide column name hints during the bulk import process
+4.	[*Dataset Wing Definition*](data-sets#dataset-wing-definition-in-data-sets): to advertise the data set Target type to MONAHRQ
 
 Optionally, the following components may also be developed:
 
-1.	*Bulk Import Mapper*: to change the way specific columns are handled during the import process
-2.	*Bulk Import User Interface*: to present a custom wizard UI to the Host User in place of the standard data import interface
+1.	[*Bulk Import Mapper*](data-sets#bulk-import-mapper-in-data-sets): to change the way specific columns are handled during the import process
+2.	[*Bulk Import User Interface*](data-sets#bulk-import-user-interface-in-data-sets): : to present a custom wizard UI to the Host User in place of the standard data import interface
 
 ****Target Definition****
 
