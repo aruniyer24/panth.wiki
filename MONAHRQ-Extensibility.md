@@ -27,7 +27,7 @@ See <https://github.com/AHRQ/MONAHRQ-Framework> for more information on the open
 
 ****Report Definitions****
 
-Report definitions are XML files parsed by MONAHRQ at runtime. They may be embedded in an XML Wing or added to the MONAHRQ program directory as a stand-alone report. For more information, see *Report Definition File*.
+Report definitions are XML files parsed by MONAHRQ at runtime. They may be embedded in an XML Wing or added to the MONAHRQ program directory as a stand-alone report. For more information, see [*Report Definition File*](reports#report-definition-file-in-reports).
 
 ****.NET Wings****
 
