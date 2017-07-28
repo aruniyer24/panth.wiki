@@ -23,7 +23,7 @@ The Open Source XML Wings and Flutters Framework allows developers to define cus
 
 Wings and Flutters developed using this framework are loaded into MONAHRQ by the Host User through the “Manage Wings & Flutters” tab of the Settings library.
 
-See [https://github.com/AHRQ/MONAHRQ-Framework]() for more information on the open source MONAHRQ framework.
+See <https://github.com/AHRQ/MONAHRQ-Framework> for more information on the open source MONAHRQ framework.
 
 ****Report Definitions****
 
