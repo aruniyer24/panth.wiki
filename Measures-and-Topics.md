@@ -8,7 +8,7 @@ Similar measures are grouped into Topics, which are further grouped into Topic C
 
 Measures, their Topics, and Topic Categories are directly related to the Targets that define them. They are imported into the MONAHRQ database along with a custom [*Target’s*](data-sets#target-definition-in-data-sets) other installation logic. They may be associated with one or more websites, and are consumed by [*Report Generators*](reports#report-generator-in-report-generator).
 
-![alt text](https://raw.githubusercontent.com/wiki/aruniyer24/panth/WingModule%20initialization%20process%20diagram.png
+![alt text](https://raw.githubusercontent.com/wiki/aruniyer24/panth/relationship%20between%20categories%20topics%20and%20measures.png)
 
 Associations between measures and topics may also be changed by MONAHRQ Host Users from the “Measures” library.
 
