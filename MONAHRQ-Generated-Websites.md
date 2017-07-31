@@ -41,7 +41,7 @@ The website template distributed with MONAHRQ may be found in the `MONAHRQ\Resou
 
 MONAHRQ’s generated websites are segmented into several key modules, which are described below.
 
-IMAGE
+![alt text](https://raw.githubusercontent.com/wiki/aruniyer24/panth/Generated%20website%20architecture.png)
 
 **Core**
 
@@ -164,6 +164,8 @@ Both functions accept the same configuration object; the following is a typical 
   filePrefix: 'Measure_'
 }
 ```
+>Figure 22 Typical example of the "configuration" parameter value
+
 **rootObj** is the where the loaded report is found in the MONAHRQ global data object. `rootObj` is either a JavaScript object reference to the report data, or a string value that is appended to the `$.monahrq.` object.
 
 
