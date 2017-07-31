@@ -6,7 +6,7 @@ Installation of a new database schema is initiated by the `DatabaseManagerViewMo
 
 **Installation and Maintenance of Base Data**
 
-See *Loading and Updating Base Data*
+See [*Loading and Updating Base Data*](base-data#sample-custom-loaddata()-implementation-in-base-data)
 
 **Data Migrations and In-Place Upgrades of Core Schema**
 
@@ -25,9 +25,9 @@ All of the database upgrade logic may be found in `DatabaseManagerViewModel`.
 
 None of the Wings built-in to MONAHRQ implement in-place schema upgrades. As a result, there is no sample code to work with when writing an in-place schema upgrade. Two options are available for upgrading the schema:
 
-•	Base Data Importers can be used for any database operations, including schema updates; see *Alternative Uses for Base Data Importers*  
+•	Base Data Importers can be used for any database operations, including schema updates; see [*Alternative Uses for Base Data Importers*](base-data#alternative-uses-for-base-data-importers-in-base-data)  
 •	Overriding the `Reconcile()` method of a `WingModule` to verify and update the database schema as needed. Review the base `WingModule.Reconcile()` implementation to determine what steps must be replicated in your implementation.
 
-Note 22: See `Monahrq\ViewModels\DatabaseManagerViewModel.cs`
+**_Note 22_**: See `Monahrq\ViewModels\DatabaseManagerViewModel.cs`
 
-Note 23: See `Monahrq.Infrastructure\Configuration\ConfigurationService.cs`
+**_Note 23_**: See `Monahrq.Infrastructure\Configuration\ConfigurationService.cs`
