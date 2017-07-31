@@ -2,14 +2,15 @@
 
 In MONAHRQ, reports are interpreted data that has been written to `.js` file(s) by a Report Generator. Installed reports may be browsed using the “Reports” library, and reports available for a website are listed on the “Select Reports” tab for that website.
 
-IMAGE
+![alt text](https://raw.githubusercontent.com/wiki/aruniyer24/panth/Logical%20groupings%20of%20report%20components.png)
+>Figure 14 Logical groupings of report components
 
 ****Creating a New Report****
 
 Creating new `.js` files to be consumed by the MONAHRQ-generated website requires two components to be defined:
 
-1.	Report Definition File  
-2.	Report Generator (See Note 14) 
+1.	[Report Definition File](reports#report-definition-file-in-reports)  
+2.	[Report Generator](reports#report-generator-in-reports) (See Note 14) 
 
 :warning: This document does not describe how to render reports on the generated website. For information about rendering reports, please refer to the documentation for creating a new Flutter using the MONAHRQ Open Source Framework at <https://github.com/AHRQ/MONAHRQ-Framework>. 
 
@@ -64,6 +65,7 @@ The WebsitePages collection lists all the pages where the report is displayed an
   </WebsitePageZones>
 </WebsitePage>
 ```
+>Figure 15 Example WebsitePage declaration
 
 The `Path` attribute describes the path to the page template in the local filesystem. `Url` describes the URL used in the generated website to refer to the page.
 
@@ -94,6 +96,8 @@ The report generator is responsible for building reports from datasets and outpu
 public class MyReportGenerator : BaseReportGenerator
 {
 ```
+>Figure 16 Sample report generator class header
+
 
 **Lifecycle Overview**
 
@@ -111,6 +115,7 @@ if (ValidateDependencies(website, validationResults))
         OutputDataFiles();
 }
 ```
+>Figure 17 Excerpt from BaseReportGenerator.GenerateReport(Website, PublishTask)
 
 For more information about how unsuccessful results are handled, please refer to the `BaseReportGenerator` source code.
 
@@ -140,7 +145,7 @@ Report generators each advertise a priority through the `ExecutionOrder` propert
 
 **User Interface**
 
-Reports are accessible in the UI from both the *Reports* library and the “Select Reports” tab of the *Websites* library.
+Reports are accessible in the UI from both the [*Reports*](libraries#reports-in-libraries) library and the “Select Reports” tab of the [*Websites*](libraries#websites-in-libraries) library.
 
 **Flutters: Rendering Reports in Generated Website **
 
@@ -150,14 +155,14 @@ For more information about writing a flutter, please refer to the MONAHRQ Open S
 
 For more information about how flutters are consumed, please refer to the `DynamicReportGenerator` class in the `Monahrq.Wing.Dynamic` source code.
 
-Note 14: When developing an XML Wing, the report generator is provided in the report definition as a SQL statement
+**_Note 14_**: When developing an XML Wing, the report generator is provided in the report definition as a SQL statement
 
-Note 15: See `Monahrq.Infrastructure.Entities.Domain.Reports.ReportManifest` and `Monahrq.Infrastructure\Domain\ReportManifest.xsd`
+**_Note 15_**: See `Monahrq.Infrastructure.Entities.Domain.Reports.ReportManifest` and `Monahrq.Infrastructure\Domain\ReportManifest.xsd`
 
-Note 16: Flutters made using the open source framework do not need to define the RptId attribute because they do not have generators
+**_Note 16_**: Flutters made using the open source framework do not need to define the RptId attribute because they do not have generators
 
-Note 17: Defined in the Monahrq.Sdk.Generators namespace
+**_Note 17_**: Defined in the Monahrq.Sdk.Generators namespace
 
-Note 18: Provided by MEF
+**_Note 18_**: Provided by MEF
 
-Note 19: Using Newtonsoft’s `JsonConvert.SerializeObject(object)`
+**_Note 19_**: Using Newtonsoft’s `JsonConvert.SerializeObject(object)`
