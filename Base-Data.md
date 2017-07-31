@@ -112,7 +112,7 @@ Base data types are defined by CLR classes that implement `IBaseDataImporter`. T
 
 •	VersionStrategy
 
-A method for detecting the currently installed version(s) of a base data set; see *Versioning Strategies*
+A method for detecting the currently installed version(s) of a base data set; see [*Versioning Strategies*](base-data#versioning-strategies-in-base-data)
 
 •	DatabaseTableName
 
@@ -148,7 +148,8 @@ Generic type for importing `TEntity` instances having a primary key of type `TKe
 
 The lifecycle of an `IBaseDataImporter` implementation is managed by `BaseDataModule` in `Monahrq.Wing.ReportingEntities`. When MONAHRQ starts, `BaseDataModule` performs the following steps for each detected `IBaseDataImporter`:
 
-IMAGE
+![alt text](https://raw.githubusercontent.com/wiki/aruniyer24/panth/base%20data%20lifecycle.png)
+>Figure 18 Base Data Lifecycle
 
 1.	Call `PreLoadData()`
 2.	Call `LoadData()`
@@ -165,6 +166,7 @@ All implementations of `IBaseDataImporter` should be exported using `DataImportC
 public class TopicsStrategy : BaseDataCustomImporter<Topic, int>
 {
 ```
+>Figure 19 Sample ExportAttribute for IBaseDataImporter implementation
 
 For additional information about how `IBaseDataImporter` implementations are consumed, refer to `BaseDataModule` in `Monahrq.Wing.ReportingEntities`.
 
@@ -189,13 +191,13 @@ session.SaveOrUpdate(new HospitalRegistry(1)
 session.SaveOrUpdate(base.VersionStrategy.GetVersion(session));
 session.Flush();
 ```
-
+>Figure 20 Simplified LoadData() implementation from HospitalRegistryStrategy
 
 **Alternative Uses for Base Data Importers**
 
 The `DefaultBaseDataVersionStrategy` could be used by a .NET Wing to perform database schema updates after an upgrade. This may be useful if the Wing defines a Target and that Target’s type definition changes from one version to the next.
 
-Note 20: Values exclude common members such as `Missing`, `Exclude`, and `Retain`
+**_Note 20_**: Values exclude common members such as `Missing`, `Exclude`, and `Retain`
 
-Note 21: Refer to the `Monahrq.Infrastructure.BaseDataLoader` namespace for more information about built-in base data sets, versioning strategies, and their base types
+**_Note 21_**: Refer to the `Monahrq.Infrastructure.BaseDataLoader` namespace for more information about built-in base data sets, versioning strategies, and their base types
 
