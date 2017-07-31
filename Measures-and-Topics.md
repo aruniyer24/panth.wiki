@@ -6,17 +6,17 @@ Measures are entities used to quantify healthcare processes, outcomes, and patie
 
 Similar measures are grouped into Topics, which are further grouped into Topic Categories. A measure may be assigned to multiple topics. 
 
-Measures, their Topics, and Topic Categories are directly related to the Targets that define them. They are imported into the MONAHRQ database along with a custom *Target’s* other installation logic. They may be associated with one or more websites, and are consumed by *Report Generators*.
+Measures, their Topics, and Topic Categories are directly related to the Targets that define them. They are imported into the MONAHRQ database along with a custom [*Target’s*](data-sets#target-definition-in-data-sets) other installation logic. They may be associated with one or more websites, and are consumed by [*Report Generators*](reports#report-generator-in-report-generator).
 
-IMAGE
+![alt text](https://raw.githubusercontent.com/wiki/aruniyer24/panth/WingModule%20initialization%20process%20diagram.png
 
 Associations between measures and topics may also be changed by MONAHRQ Host Users from the “Measures” library.
 
 **Built-In Measures and Topics**
 
-There are more than 100 topics shipped with MONAHRQ. Most of these are maintained in a CSV file located in `Monahrq.Infrastructure\Resource\BaseData\MeasureTopics.csv` and are loaded by the `TopicsStrategy` (See Note 11) class. See *Loading and Updating Base Data* for more information on the import and update process for topics included in this CSV file.
+There are more than 100 topics shipped with MONAHRQ. Most of these are maintained in a CSV file located in `Monahrq.Infrastructure\Resource\BaseData\MeasureTopics.csv` and are loaded by the `TopicsStrategy` (See Note 11) class. See [*Loading and Updating Base Data*](base-data#sample-custom-loaddata()-implementation-in-base-data) for more information on the import and update process for topics included in this CSV file.
 
-Most built-in measures are installed as part of the installation process for built-in Wings, which is described in *Installing into the MONAHRQ Database*.
+Most built-in measures are installed as part of the installation process for built-in Wings, which is described in [*Installing into the MONAHRQ Database*](measures-and-topics#defining-custom-measures-and-topics-in-measures-and-topics).
 
 ****Defining Custom Measures and Topics****
 
@@ -28,7 +28,7 @@ The specific steps for defining custom measures and topics varies depending on t
 
 ****Installing into the MONAHRQ Database****
 
-Installation of Measures, their Topics and Topic Categories into the MONAHRQ database is handled by the Target’s *Module Definition*. Although not required, this section assumes that your Module Definition inherits from `TargetedModuleWithMeasuresAndTopics<T>`.
+Installation of Measures, their Topics and Topic Categories into the MONAHRQ database is handled by the Target’s [*Module Definition*](data-sets#module-definition-in-data-sets). Although not required, this section assumes that your Module Definition inherits from `TargetedModuleWithMeasuresAndTopics<T>`.
 
 **The ImportMeasureTopics() Method**
 
@@ -55,6 +55,7 @@ if (measure == null)
     session.Save(measure);
 }
 ```
+>Figure 13 Sample Measure creation
 
 ****The MeasureFilePath and MeasureTopicFilePath Properties****
 
@@ -93,10 +94,10 @@ The recommended method for managing topics and measures is to store them in XML 
 
 ****User Interface****
 
-Measures and topics are exposed in the MONAHRQ Host User interface in the *Measures* library, and in the “Modify Measures” tab of the *Websites* library. In either location, measure names and descriptions may be edited, along with their relationship to topics.
+Measures and topics are exposed in the MONAHRQ Host User interface in the [*Measures*](libraries#measures-in-libraries) library, and in the “Modify Measures” tab of the [*Websites*](libraries#websites-in-libraries) library. In either location, measure names and descriptions may be edited, along with their relationship to topics.
 
-Note 11: See `Monahrq.Infrastructure.BaseDataLoader.Loaders.TopicsStrategy`, an implementation of `IBasedataImporter`
+**_Note 11_**: See `Monahrq.Infrastructure.BaseDataLoader.Loaders.TopicsStrategy`, an implementation of `IBasedataImporter`
 
-Note 12: This determination is made by comparing the last write timestamp of the file to the `LastWingUpdate` column in the Wing table; for more information, refer to the `TargetedModuleWithMeasuresAndTopics<T>.RefreshDb()` source code
+**_Note 12_**: This determination is made by comparing the last write timestamp of the file to the `LastWingUpdate` column in the Wing table; for more information, refer to the `TargetedModuleWithMeasuresAndTopics<T>.RefreshDb()` source code
 
-Note 13: Refer to `Monahrq.Measures.ViewModels.MeasureDetailsViewModel`, `Monahrq.Website.ViewModels.WebsiteEditMeasuresViewModel`, and `Monahrq.Website.ViewModels.WebsiteMeasuresViewModel`
+**_Note 13_**: Refer to `Monahrq.Measures.ViewModels.MeasureDetailsViewModel`, `Monahrq.Website.ViewModels.WebsiteEditMeasuresViewModel`, and `Monahrq.Website.ViewModels.WebsiteMeasuresViewModel`
