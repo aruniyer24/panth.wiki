@@ -48,6 +48,7 @@ Each Target must be decorated with a `WingTarget` (See Note 4) attribute which i
 public class HospitalSpendingByClaimTypeTarget : DatasetRecord
 {
 ```
+>Figure 3 Example of the WingTarget attribute decorating a Target
 
 The GUID selected for this attribute will be used to reference this data set type in other area of MONAHRQ, such as during report generation.
 
@@ -64,6 +65,7 @@ Properties should be defined as standard CLR properties and decorated with the `
                      this hospital")]
 public double AverageSpendingPerEpisodeHospital { get; set; }
 ```
+>Figure 4 Sample Property Declaration
 
 The `Name` property of `WingTargetElement` must correspond exactly with the name of the property to prevent runtime errors. The `Description` property should be used for the full descriptive name of the property.
 
@@ -99,6 +101,7 @@ public enum ClaimType
     [WingScopeValue("HomeHealthAgency", 1, "Home Health Agency")]
     HomeHealthAgency = 1,
 ```
+>Figure 5 A sample enum type with WingScope and WingScopeValue attributes
 
 Note: only integer values are currently supported
 
@@ -108,7 +111,7 @@ Note: only integer values are currently supported
 
 If you require the functionality provided by `IBulkMapper`, you should override the `CreateBulkInsertMapper<T>(…)` method in your target type to return a new instance of your custom `IBulkMapper`	.
 
-For additional information about creating a bulk import mapper, see *Bulk Import Mapper*.
+For additional information about creating a bulk import mapper, see [*Bulk Import Mapper*](data-sets#bulk-import-mapper-in-data-sets).
 
 ****Performing In-Place Schema Upgrades****
 
