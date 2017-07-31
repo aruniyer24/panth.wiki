@@ -29,7 +29,7 @@ The `WingModule` type implements Prism’s `IModule` interface.
 
 During the MONAHRQ startup sequence, modules are loaded from the Modules folder of the MONAHRQ program directory. Detected modules undergo the following initialization procedure:
 
-
+![alt text](https://raw.githubusercontent.com/wiki/aruniyer24/panth/Figure%202%20WingModule%20initialization%20process%20diagram.png)
 
 
 `Initialize()` is called, which posts a `MessageUpdateEvent` to the UI reporting that the module is loading; this calls the virtual method `OnInitialize()`

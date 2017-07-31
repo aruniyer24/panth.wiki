@@ -48,6 +48,7 @@ Each Target must be decorated with a `WingTarget` (See Note 4) attribute which i
 public class HospitalSpendingByClaimTypeTarget : DatasetRecord
 {
 ```
+>Figure 3 Example of the WingTarget attribute decorating a Target
 
 The GUID selected for this attribute will be used to reference this data set type in other area of MONAHRQ, such as during report generation.
 
@@ -64,6 +65,7 @@ Properties should be defined as standard CLR properties and decorated with the `
                      this hospital")]
 public double AverageSpendingPerEpisodeHospital { get; set; }
 ```
+>Figure 4 Sample Property Declaration
 
 The `Name` property of `WingTargetElement` must correspond exactly with the name of the property to prevent runtime errors. The `Description` property should be used for the full descriptive name of the property.
 
@@ -99,6 +101,7 @@ public enum ClaimType
     [WingScopeValue("HomeHealthAgency", 1, "Home Health Agency")]
     HomeHealthAgency = 1,
 ```
+>Figure 5 A sample enum type with WingScope and WingScopeValue attributes
 
 Note: only integer values are currently supported
 
@@ -108,14 +111,14 @@ Note: only integer values are currently supported
 
 If you require the functionality provided by `IBulkMapper`, you should override the `CreateBulkInsertMapper<T>(…)` method in your target type to return a new instance of your custom `IBulkMapper`	.
 
-For additional information about creating a bulk import mapper, see *Bulk Import Mapper*.
+For additional information about creating a bulk import mapper, see [*Bulk Import Mapper*](data-sets#bulk-import-mapper-in-data-sets).
 
 ****Performing In-Place Schema Upgrades****
 
-Since the schema for a target is defined in the Fluent NHibernate configuration of the `Target Map` and MONAHRQ’s use of Fluent NHibernate does not support in-place upgrades. All logic for in-place upgrades must be implemented separately from the schema definition. There are two options for integrating such an upgrade into MONAHRQ:
+Since the schema for a target is defined in the Fluent NHibernate configuration of the [`Target Map`](data-sets#target-map-in-data-sets). and MONAHRQ’s use of Fluent NHibernate does not support in-place upgrades. All logic for in-place upgrades must be implemented separately from the schema definition. There are two options for integrating such an upgrade into MONAHRQ:
 
-1.	As a core database schema upgrade. This is most appropriate for targets that are built-in to MONAHRQ. See *Data Migrations and In-Place Upgrades of Core Schema* for more information.
-2.	As a base data importer. This is most appropriate for .NET Wings that define their own targets. See *Alternative Uses for Base Data Importers*.
+1.	As a core database schema upgrade. This is most appropriate for targets that are built-in to MONAHRQ. See [*Data Migrations and In-Place Upgrades of Core Schema*](data-maintenance#data-migrations-and-in-place-upgrades-of-core-schema-in-data-maintenance) for more information.
+2.	As a base data importer. This is most appropriate for .NET Wings that define their own targets. See [*Alternative Uses for Base Data Importers*](base-data#alternative-uses-for-base-data-importers-in-base-data).
 
 ****Target Map****
 
@@ -130,6 +133,7 @@ public class HospitalSpendingByClaimTypeTargetMap
         this.Map(m => m.CmsProviderId).Not.Nullable().Length(12);
         this.Map(m => m.ClaimType).CustomType<ClaimType>();
 ```
+>Figure 6 Excerpt from sample DatasetRecordMap<T> implementation
 
 ****Module Definition****
 
@@ -141,13 +145,13 @@ A Wing module in MONAHRQ serves two key purposes:
 
 ****Module Lifecycle****
 
-A module for a Data Set has the same startup sequence and lifecycle as other modules in MONAHRQ. See *WingModule Lifecycle* for more information.
+A module for a Data Set has the same startup sequence and lifecycle as other modules in MONAHRQ. See [*WingModule Lifecycle*](writing-a-.net-wing#wingmodule-lifecycle-in-writing-a-.net-wing) for more information.
 
 ****Choosing a Base Class****
 
 All modules in MONAHRQ derive from the abstract `WingModule class`, but modules that specifically describe a Target should derive from the more specific `TargetedModuleBase<T>`; this class provides convenient references to the `WingTargetAttribute` decorating your Target as well as `IDomainSessionFactoryProvider`.
 
-:information_source: If your module also provides measures and/or topics, you may wish to derive your module class from `TargetedModuleWithMeasuresAndTopics<T>`, which includes additional overrides for the installation of measures and measure topics. This is covered in greater depth in *Adding Measures and Measure Topics to a Target*.
+:information_source: If your module also provides measures and/or topics, you may wish to derive your module class from `TargetedModuleWithMeasuresAndTopics<T>`, which includes additional overrides for the installation of measures and measure topics. This is covered in greater depth in [*Adding Measures and Measure Topics to a Target*](data-sets#adding-measures-and-measure-topics-to-a-target-in-data-sets).
 
 ****The WingModule Attribute****
 
@@ -162,6 +166,7 @@ public class SampleModule
     :  TargetedModuleWithMeasuresAndTopics<SampleTarget>
 {
 ```
+>Figure 7 Sample WingModule Attribute
 
 Refer to the `Subscribe()` method of the `Monahrq.Wing.Ahrq.AhrqModuleBase` module implementation for an example of how the `WingModule` GUID can be used.
 
@@ -185,6 +190,7 @@ protected override void OnApplyDatasetHints()
     Target<SampleTarget>(t => t.CmsProviderId)
         .ApplyMappingHints("Provider_ID", "ID");
 ```
+>Figure 8 Sample OnApplyDatasetHints() override
 
 In this example, the `ClaimType` property may be imported using the column names “ClaimType” or “Claim_Type”, and the CmsProviderId property may be using the column names “CmsProviderId”, “Provider_ID”, or “ID”.
 
@@ -192,7 +198,7 @@ In this example, the `ClaimType` property may be imported using the column names
 
 ****Adding Measures and Measure Topics to a Target****
 
-Modules that derive from `TargetedModuleWithMeasuresAndTopics<T>` may override the `ImportMeasures()` and `ImportMeasureTopics()` methods to define Measure Categories, Measure Topics, and individual Measures. For more information, refer to *Defining Custom Measures and Topics*.
+Modules that derive from `TargetedModuleWithMeasuresAndTopics<T>` may override the `ImportMeasures()` and `ImportMeasureTopics()` methods to define Measure Categories, Measure Topics, and individual Measures. For more information, refer to [*Defining Custom Measures and Topics*](measures-and-topics#measures-and-topics-in-measures-and-topics).
 
 ****Bulk Import Mapper****
 
@@ -232,6 +238,7 @@ private void OnWizardStepRequestEvent(
         args.WizardSteps = FactoryWizardSteps(args.Data, args.ExistingDatasetId);
 }
 ```
+>Figure 9 Overriding the WizardSteps collection
 
 ****Dataset Wing Definition****
 
@@ -244,25 +251,27 @@ public class HospitalSpendingByClaimTypeDatasetWing
 {
 }
 ```
+>Figure 10 Entire IDatasetWing implementation
+
 
 The Dataset Wing does not expose any other functionality or serve any other purpose.
 
-Note 2: Refer to the `Monahrq.Infrastructure.Data.Extensibility.ContentManagement.Records` namespace
+**_Note 2_**: Refer to the `Monahrq.Infrastructure.Data.Extensibility.ContentManagement.Records` namespace
 
-Note 3: Both types are in the `Monahrq.Infrastructure.Entities.Domain` namespace
+**_Note 3_**: Both types are in the `Monahrq.Infrastructure.Entities.Domain` namespace
 
-Note 4: Most attributes used in this document are defined in `Monahrq.Infrastructure.Core.Attributes`
+**_Note 4_**: Most attributes used in this document are defined in `Monahrq.Infrastructure.Core.Attributes`
 
-Note 5: `System.ComponentModel.DataAnnotations.ValidationAttribute`
+**_Note 5_**: `System.ComponentModel.DataAnnotations.ValidationAttribute`
 
-Note 6: <https://github.com/jagregory/fluent-nhibernate/wiki/Getting-started>
+**_Note 6_**: <https://github.com/jagregory/fluent-nhibernate/wiki/Getting-started>
 
-Note 7: Refer to the base implementation in `WingModule` to determine what functionality should be replicated in your implementation
+**_Note 7_**: Refer to the base implementation in `WingModule` to determine what functionality should be replicated in your implementation
 
-Note 8: See the `Monahrq.Infrastructure.Data.Extensibility.ContentManagement.Records` namespace
+**_Note 8_**: See the `Monahrq.Infrastructure.Data.Extensibility.ContentManagement.Records` namespace
 
-Note 9: See `Monahrq.Datasets.Model.DatasetContextBase`
+**_Note 9_**: See `Monahrq.Datasets.Model.DatasetContextBase`
 
-Note 10: See `Monahrq.Theme.Controls.Wizard.Models.StepCollection<T>`
+**_Note 10_**: See `Monahrq.Theme.Controls.Wizard.Models.StepCollection<T>`
 
 
