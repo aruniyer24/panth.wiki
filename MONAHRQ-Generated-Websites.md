@@ -43,6 +43,8 @@ MONAHRQ’s generated websites are segmented into several key modules, which are
 
 ![alt text](https://raw.githubusercontent.com/wiki/aruniyer24/panth/Generated%20website%20architecture.png)
 
+>Figure 21 Generated website architecture
+
 **Core**
 
 The core module has a small footprint, and is focused on bootstrapping the application. It handles tasks such as loading 3rd party and MONAHRQ modules, initializing Flutter plugins, loading essential configuration and data, global logging and error handling, managing top-level classes for styling, etc.
